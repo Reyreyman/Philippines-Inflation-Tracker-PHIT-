@@ -1,0 +1,945 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-05T17:53:01Z",
+ "indicators": [
+  {
+   "id": "inflation",
+   "label": "Inflation (yearly)",
+   "unit": "%",
+   "dp": 1,
+   "value": 7.4,
+   "prev": 7.8,
+   "prev_label": "Oct 2026",
+   "asof": "Nov 2026, released Dec 4",
+   "warn": 4,
+   "alarm": 10,
+   "dir": "high",
+   "derived": false,
+   "gauge": true,
+   "show_pct": false,
+   "source": "PSA, via Trading Economics",
+   "link": "https://tradingeconomics.com/philippines/inflation-cpi",
+   "note": "BSP target is 2 to 4 percent."
+  },
+  {
+   "id": "core",
+   "label": "Core inflation (yearly)",
+   "unit": "%",
+   "dp": 1,
+   "value": 5.4,
+   "prev": 5.4,
+   "prev_label": "Oct 2026",
+   "asof": "Nov 2026, released Dec 4",
+   "warn": 4,
+   "alarm": 8,
+   "dir": "high",
+   "derived": false,
+   "gauge": true,
+   "show_pct": false,
+   "source": "PSA, via Trading Economics",
+   "link": "https://tradingeconomics.com/philippines/inflation-cpi",
+   "note": "Leaves out the jumpiest food and energy items."
+  },
+  {
+   "id": "peso",
+   "label": "Pesos per US dollar",
+   "unit": "pesos per US$",
+   "dp": 2,
+   "value": 64.06,
+   "prev": 58.85,
+   "prev_label": "Dec 2025 average",
+   "asof": "Dec 4, 2026",
+   "warn": null,
+   "alarm": null,
+   "dir": "high",
+   "derived": false,
+   "gauge": false,
+   "show_pct": true,
+   "source": "Trading Economics (latest), BSP (Dec 2025 average)",
+   "link": "https://tradingeconomics.com/philippines/currency",
+   "note": "Record low is reported as about 64.20 (Oct 27, intraday, RCBC via Tribune) or 65.17 (Trading Economics). Sources differ."
+  },
+  {
+   "id": "policy_rate",
+   "label": "BSP policy rate",
+   "unit": "%",
+   "dp": 2,
+   "value": 5.5,
+   "prev": 5.0,
+   "prev_label": "Aug 2026",
+   "asof": "Oct 22, 2026",
+   "warn": null,
+   "alarm": null,
+   "dir": "high",
+   "derived": false,
+   "gauge": false,
+   "show_pct": false,
+   "source": "BSP, via Daily Tribune",
+   "link": "https://tribune.net.ph/2026/10/22/bsp-delivers-jumbo-50-basis-point-rate-hike-2",
+   "note": "Next meeting is Dec 17."
+  },
+  {
+   "id": "gir",
+   "label": "Dollar reserves (GIR)",
+   "unit": "US$ billion",
+   "dp": 1,
+   "value": 97.4,
+   "prev": 113.3,
+   "prev_label": "Feb 2026 peak",
+   "asof": "Oct 2026 (preliminary)",
+   "warn": null,
+   "alarm": null,
+   "dir": "high",
+   "derived": false,
+   "gauge": false,
+   "show_pct": true,
+   "source": "BSP",
+   "link": "https://www.bsp.gov.ph/Statistics/External/tab4_gir.aspx",
+   "note": "Lowest in about four years."
+  },
+  {
+   "id": "import_cover",
+   "label": "Reserves cover",
+   "unit": "months of imports",
+   "dp": 1,
+   "value": 6.1,
+   "prev": null,
+   "prev_label": "",
+   "asof": "Oct 2026",
+   "warn": 6,
+   "alarm": 3,
+   "dir": "low",
+   "derived": false,
+   "gauge": true,
+   "show_pct": false,
+   "source": "BSP, via Inquirer",
+   "link": "https://business.inquirer.net/620082/dollar-reserves-drop-to-near-4-year-low",
+   "note": "Under 3 months is the usual danger line."
+  },
+  {
+   "id": "brent",
+   "label": "Brent oil",
+   "unit": "US$ a barrel",
+   "dp": 0,
+   "value": 96,
+   "prev": 117.64,
+   "prev_label": "Oct 30 close",
+   "asof": "Nov 30, 2026 (about)",
+   "warn": 100,
+   "alarm": 130,
+   "dir": "high",
+   "derived": false,
+   "gauge": true,
+   "show_pct": true,
+   "source": "MUFG via Coinpaper; PrimeXBT",
+   "link": "https://coinpaper.com/39641/oil-price-forecast-for-december-2026-can-brent-stay-above-90",
+   "note": "Oil is the main driver this year."
+  },
+  {
+   "id": "real_rate",
+   "label": "Real policy rate",
+   "unit": "% real policy rate",
+   "dp": 1,
+   "value": null,
+   "prev": null,
+   "prev_label": "",
+   "asof": "worked out",
+   "warn": 0,
+   "alarm": -5,
+   "dir": "low",
+   "derived": true,
+   "gauge": true,
+   "show_pct": false,
+   "source": "Worked out: policy rate minus inflation",
+   "link": "",
+   "note": "Negative means rates are still below inflation."
+  },
+  {
+   "id": "infl_streak",
+   "label": "Months inflation rose in a row",
+   "unit": "months in a row",
+   "dp": 0,
+   "value": null,
+   "prev": null,
+   "prev_label": "",
+   "asof": "worked out",
+   "warn": 2,
+   "alarm": 4,
+   "dir": "high",
+   "derived": true,
+   "gauge": true,
+   "show_pct": false,
+   "source": "Worked out from the monthly inflation series",
+   "link": "",
+   "note": "One drop ends the count."
+  },
+  {
+   "id": "peso_3m",
+   "label": "Peso change over 3 months",
+   "unit": "% weaker in 3 months",
+   "dp": 1,
+   "value": null,
+   "prev": null,
+   "prev_label": "",
+   "asof": "worked out",
+   "warn": 3,
+   "alarm": 10,
+   "dir": "high",
+   "derived": true,
+   "gauge": true,
+   "show_pct": false,
+   "source": "Worked out from BSP monthly averages",
+   "link": "https://www.bsp.gov.ph/statistics/external/tab12_pus_data.aspx",
+   "note": "Latest month average compared with 3 months earlier."
+  },
+  {
+   "id": "gir_drop",
+   "label": "Reserves below 12-month peak",
+   "unit": "% below 12-month peak",
+   "dp": 1,
+   "value": null,
+   "prev": null,
+   "prev_label": "",
+   "asof": "worked out",
+   "warn": 10,
+   "alarm": 25,
+   "dir": "high",
+   "derived": true,
+   "gauge": true,
+   "show_pct": false,
+   "source": "Worked out from BSP reserves series",
+   "link": "https://www.bsp.gov.ph/Statistics/External/tab4_gir.aspx",
+   "note": ""
+  },
+  {
+   "id": "bop",
+   "label": "Balance of payments",
+   "unit": "US$ billion (Jan to Oct)",
+   "dp": 1,
+   "value": -10.6,
+   "prev": -4.6,
+   "prev_label": "same period 2025",
+   "asof": "Jan to Oct 2026",
+   "warn": null,
+   "alarm": null,
+   "dir": "high",
+   "derived": false,
+   "gauge": false,
+   "show_pct": false,
+   "source": "BSP, via Context.ph",
+   "link": "https://context.ph/?p=82876",
+   "note": "Negative means more dollars left than came in."
+  },
+  {
+   "id": "deficit",
+   "label": "Government budget deficit",
+   "unit": "% of GDP (2025)",
+   "dp": 1,
+   "value": 5.6,
+   "prev": null,
+   "prev_label": "",
+   "asof": "2025",
+   "warn": null,
+   "alarm": null,
+   "dir": "high",
+   "derived": false,
+   "gauge": false,
+   "show_pct": false,
+   "source": "Trading Economics",
+   "link": "https://tradingeconomics.com/philippines/government-budget",
+   "note": ""
+  },
+  {
+   "id": "debt",
+   "label": "Government debt",
+   "unit": "% of GDP (Dec 2025)",
+   "dp": 1,
+   "value": 63.2,
+   "prev": 60.7,
+   "prev_label": "previous reading",
+   "asof": "Dec 2025",
+   "warn": null,
+   "alarm": null,
+   "dir": "high",
+   "derived": false,
+   "gauge": false,
+   "show_pct": false,
+   "source": "Trading Economics",
+   "link": "https://tradingeconomics.com/philippines/government-budget",
+   "note": ""
+  }
+ ],
+ "inflation": [
+  {
+   "month": "2025-11",
+   "headline": 1.5,
+   "core": null
+  },
+  {
+   "month": "2025-12",
+   "headline": 1.8,
+   "core": null
+  },
+  {
+   "month": "2026-01",
+   "headline": 2.0,
+   "core": null
+  },
+  {
+   "month": "2026-02",
+   "headline": 2.4,
+   "core": 2.9
+  },
+  {
+   "month": "2026-03",
+   "headline": 4.1,
+   "core": null
+  },
+  {
+   "month": "2026-04",
+   "headline": 7.2,
+   "core": 3.9
+  },
+  {
+   "month": "2026-05",
+   "headline": 6.8,
+   "core": 4.1
+  },
+  {
+   "month": "2026-06",
+   "headline": 6.4,
+   "core": 4.4
+  },
+  {
+   "month": "2026-07",
+   "headline": 6.2,
+   "core": 4.2
+  },
+  {
+   "month": "2026-08",
+   "headline": 6.1,
+   "core": 4.1
+  },
+  {
+   "month": "2026-09",
+   "headline": 7.2,
+   "core": 4.8
+  },
+  {
+   "month": "2026-10",
+   "headline": 7.8,
+   "core": 5.4
+  },
+  {
+   "month": "2026-11",
+   "headline": 7.4,
+   "core": 5.4
+  }
+ ],
+ "peso": [
+  {
+   "month": "2025-01",
+   "avg": 58.3906,
+   "end": 58.362
+  },
+  {
+   "month": "2025-02",
+   "avg": 58.0942,
+   "end": 57.897
+  },
+  {
+   "month": "2025-03",
+   "avg": 57.4246,
+   "end": 57.382
+  },
+  {
+   "month": "2025-04",
+   "avg": 56.8529,
+   "end": 56.252
+  },
+  {
+   "month": "2025-05",
+   "avg": 55.6246,
+   "end": 55.703
+  },
+  {
+   "month": "2025-06",
+   "avg": 56.3586,
+   "end": 56.581
+  },
+  {
+   "month": "2025-07",
+   "avg": 56.7523,
+   "end": 57.306
+  },
+  {
+   "month": "2025-08",
+   "avg": 57.2525,
+   "end": 57.085
+  },
+  {
+   "month": "2025-09",
+   "avg": 57.2501,
+   "end": 58.042
+  },
+  {
+   "month": "2025-10",
+   "avg": 58.2984,
+   "end": 59.003
+  },
+  {
+   "month": "2025-11",
+   "avg": 58.9136,
+   "end": 58.792
+  },
+  {
+   "month": "2025-12",
+   "avg": 58.8488,
+   "end": 58.805
+  },
+  {
+   "month": "2026-01",
+   "avg": 59.1622,
+   "end": 58.888
+  },
+  {
+   "month": "2026-02",
+   "avg": 58.2803,
+   "end": 57.554
+  },
+  {
+   "month": "2026-03",
+   "avg": 59.4069,
+   "end": 60.74
+  },
+  {
+   "month": "2026-04",
+   "avg": 60.2913,
+   "end": 61.506
+  },
+  {
+   "month": "2026-05",
+   "avg": 61.441,
+   "end": 61.654
+  },
+  {
+   "month": "2026-06",
+   "avg": 61.2513,
+   "end": 61.229
+  },
+  {
+   "month": "2026-07",
+   "avg": 61.5963,
+   "end": 61.432
+  },
+  {
+   "month": "2026-08",
+   "avg": 61.3281,
+   "end": 61.764
+  },
+  {
+   "month": "2026-09",
+   "avg": 62.6125,
+   "end": 62.485
+  },
+  {
+   "month": "2026-10",
+   "avg": 63.0996,
+   "end": 63.852
+  },
+  {
+   "month": "2026-11",
+   "avg": 63.5581,
+   "end": 63.682
+  }
+ ],
+ "reserves": [
+  {
+   "month": "2025-01",
+   "gir_bn": 103.27
+  },
+  {
+   "month": "2025-02",
+   "gir_bn": 107.4
+  },
+  {
+   "month": "2025-03",
+   "gir_bn": 106.67
+  },
+  {
+   "month": "2025-04",
+   "gir_bn": 105.31
+  },
+  {
+   "month": "2025-05",
+   "gir_bn": 105.18
+  },
+  {
+   "month": "2025-06",
+   "gir_bn": 106.0
+  },
+  {
+   "month": "2025-07",
+   "gir_bn": 105.42
+  },
+  {
+   "month": "2025-08",
+   "gir_bn": 107.1
+  },
+  {
+   "month": "2025-09",
+   "gir_bn": 109.06
+  },
+  {
+   "month": "2025-10",
+   "gir_bn": 110.25
+  },
+  {
+   "month": "2025-11",
+   "gir_bn": 111.25
+  },
+  {
+   "month": "2025-12",
+   "gir_bn": 110.83
+  },
+  {
+   "month": "2026-01",
+   "gir_bn": 112.61
+  },
+  {
+   "month": "2026-02",
+   "gir_bn": 113.26
+  },
+  {
+   "month": "2026-03",
+   "gir_bn": 106.64
+  },
+  {
+   "month": "2026-04",
+   "gir_bn": 104.33
+  },
+  {
+   "month": "2026-05",
+   "gir_bn": 103.97
+  },
+  {
+   "month": "2026-06",
+   "gir_bn": 104.7
+  },
+  {
+   "month": "2026-07",
+   "gir_bn": 103.3
+  },
+  {
+   "month": "2026-08",
+   "gir_bn": 104.8
+  },
+  {
+   "month": "2026-09",
+   "gir_bn": 99.5
+  },
+  {
+   "month": "2026-10",
+   "gir_bn": 97.4
+  }
+ ],
+ "brent": [
+  {
+   "date": "2025-01-15",
+   "price": 79.27,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2025-02-15",
+   "price": 75.44,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2025-03-15",
+   "price": 72.73,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2025-04-15",
+   "price": 68.13,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2025-05-15",
+   "price": 64.45,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2025-06-15",
+   "price": 71.44,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2025-07-15",
+   "price": 71.04,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2025-08-15",
+   "price": 67.87,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2025-09-15",
+   "price": 67.99,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2025-10-15",
+   "price": 64.54,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2025-11-15",
+   "price": 63.8,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2025-12-15",
+   "price": 62.54,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2026-01-15",
+   "price": 66.6,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2026-02-15",
+   "price": 70.89,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2026-03-15",
+   "price": 103.13,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2026-04-15",
+   "price": 117.29,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2026-05-15",
+   "price": 107.14,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2026-06-15",
+   "price": 85.4,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2026-07-15",
+   "price": 83.76,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2026-08-15",
+   "price": 91.08,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2026-09-15",
+   "price": 114.16,
+   "kind": "Monthly average, US EIA"
+  },
+  {
+   "date": "2026-10-30",
+   "price": 117.64,
+   "kind": "Daily close, per PrimeXBT"
+  },
+  {
+   "date": "2026-11-24",
+   "price": 91.4,
+   "kind": "Daily close, per PrimeXBT"
+  },
+  {
+   "date": "2026-11-30",
+   "price": 96,
+   "kind": "About, per MUFG via Coinpaper"
+  }
+ ],
+ "policy": [
+  {
+   "month": "2025-10",
+   "rate": 4.75,
+   "change_bp": -25
+  },
+  {
+   "month": "2025-12",
+   "rate": 4.5,
+   "change_bp": -25
+  },
+  {
+   "month": "2026-02",
+   "rate": 4.25,
+   "change_bp": -25
+  },
+  {
+   "month": "2026-04",
+   "rate": 4.5,
+   "change_bp": 25
+  },
+  {
+   "month": "2026-06",
+   "rate": 4.75,
+   "change_bp": 25
+  },
+  {
+   "month": "2026-08",
+   "rate": 5.0,
+   "change_bp": 25
+  },
+  {
+   "month": "2026-10",
+   "rate": 5.5,
+   "change_bp": 50
+  }
+ ],
+ "signs": [
+  {
+   "n": 1,
+   "sign": "Prices rise much faster than the central bank wants",
+   "why": "The BSP aims for 2 to 4 percent. Far above that, money buys less every month.",
+   "indicator": "inflation",
+   "manual_status": "",
+   "status_label": "",
+   "reading_text": "",
+   "evidence": "Yearly inflation was 7.4% in November, down from 7.8% in October. BPI economists expect it to stay near 7% until February and above 4% until about the third quarter of 2027.",
+   "trigger": "Alarm at 10% or more.",
+   "source": "BPI economist, via Daily Tribune",
+   "link": "https://tribune.net.ph/2026/11/30/inflation-to-hover-at-7-until-february-bpi"
+  },
+  {
+   "n": 2,
+   "sign": "Inflation keeps speeding up month after month",
+   "why": "One bad month is a shock. A long streak means price rises are feeding on each other.",
+   "indicator": "infl_streak",
+   "manual_status": "",
+   "status_label": "",
+   "reading_text": "",
+   "evidence": "November fell to 7.4% from 7.8%, the first drop after rises in September and October. One month is too early to call a turn.",
+   "trigger": "Alarm after 4 months in a row of rises.",
+   "source": "PSA, via Trading Economics",
+   "link": "https://tradingeconomics.com/philippines/inflation-cpi"
+  },
+  {
+   "n": 3,
+   "sign": "Core inflation climbs too, not only fuel and food",
+   "why": "Core leaves out the jumpy items. If core rises, price pressure is spreading to everything.",
+   "indicator": "core",
+   "manual_status": "",
+   "status_label": "",
+   "reading_text": "",
+   "evidence": "Core inflation went from 4.1% in August to 5.4% in October and stayed at 5.4% in November.",
+   "trigger": "Alarm at 8% or more.",
+   "source": "PSA, via Trading Economics",
+   "link": "https://tradingeconomics.com/philippines/inflation-cpi"
+  },
+  {
+   "n": 4,
+   "sign": "The peso keeps sliding even after rate hikes",
+   "why": "When higher rates cannot hold the peso, people are losing trust in it.",
+   "indicator": "peso_3m",
+   "manual_status": "",
+   "status_label": "",
+   "reading_text": "",
+   "evidence": "BSP raised rates four times since April, to 5.50%. The monthly average still went from 61.33 in August to 63.56 in November, and the peso was about 64.06 on December 4.",
+   "trigger": "Alarm at 10% weaker in 3 months.",
+   "source": "BSP exchange rate table",
+   "link": "https://www.bsp.gov.ph/statistics/external/tab12_pus_data.aspx"
+  },
+  {
+   "n": 5,
+   "sign": "Dollar reserves are draining",
+   "why": "Reserves are what the BSP spends to protect the peso. When they run low, it cannot defend it.",
+   "indicator": "gir_drop",
+   "manual_status": "",
+   "status_label": "",
+   "reading_text": "",
+   "evidence": "Reserves fell to $97.4B in October, a four-year low and $15.9B under the February peak. They still cover about 6.1 months of imports and 3.1 times short-term foreign debt, which BSP calls adequate.",
+   "trigger": "Alarm at 25% below the peak, or under 3 months of import cover.",
+   "source": "BSP, via Daily Tribune and Inquirer",
+   "link": "https://tribune.net.ph/2026/11/08/philippine-reserves-fall-to-four-year-low-of-974-billion"
+  },
+  {
+   "n": 6,
+   "sign": "Interest rates are below inflation",
+   "why": "If the policy rate is lower than inflation, saving in pesos loses value and the central bank is still behind.",
+   "indicator": "real_rate",
+   "manual_status": "",
+   "status_label": "",
+   "reading_text": "",
+   "evidence": "The policy rate is 5.50% and inflation is 7.4%. BSP says it is open to another hike on December 17. BPI expects three more quarter-point hikes in 2027, to 6.50%.",
+   "trigger": "Alarm at minus 5% or lower.",
+   "source": "Daily Tribune",
+   "link": "https://tribune.net.ph/2026/10/22/bsp-delivers-jumbo-50-basis-point-rate-hike-2"
+  },
+  {
+   "n": 7,
+   "sign": "Dollars are flowing out of the country",
+   "why": "A country that spends more dollars than it earns must use reserves or borrow.",
+   "indicator": "bop",
+   "manual_status": "watch",
+   "status_label": "",
+   "reading_text": "",
+   "evidence": "The balance of payments was in deficit by $10.6B in January to October, more than double the year before. The IMF expects the current account deficit to widen to 4.8% of GDP in 2026 because of the oil bill and El Niño effects on rice.",
+   "trigger": "Bigger monthly deficits together with falling reserves.",
+   "source": "BSP via Context.ph; IMF",
+   "link": "https://context.ph/?p=82876"
+  },
+  {
+   "n": 8,
+   "sign": "The government pays its bills by printing money",
+   "why": "This is the main cause of true hyperinflation, like Weimar Germany, Zimbabwe and Venezuela.",
+   "indicator": "deficit",
+   "manual_status": "ok",
+   "status_label": "Not seen",
+   "reading_text": "No sign found",
+   "evidence": "I found no report of the BSP lending to the government or buying its debt directly. The government says it prefers to borrow in pesos at home. The deficit is still large: 5.6% of GDP in 2025, with debt at 63.2% of GDP.",
+   "trigger": "News that the BSP buys government debt directly or funds the deficit.",
+   "source": "Trading Economics",
+   "link": "https://tradingeconomics.com/philippines/government-budget"
+  },
+  {
+   "n": 9,
+   "sign": "A black market for dollars, or limits on dollar withdrawals",
+   "why": "A street rate far above the bank rate means people no longer trust the official peso price.",
+   "indicator": "",
+   "manual_status": "ok",
+   "status_label": "Not seen",
+   "reading_text": "No sign found",
+   "evidence": "My searches found no reports of banks limiting dollar withdrawals or of a street rate far from the bank rate. This needs a human check every month, because news can miss it.",
+   "trigger": "Any bank limit, a street rate far above the bank rate, or new rules on buying dollars.",
+   "source": "My news searches",
+   "link": ""
+  },
+  {
+   "n": 10,
+   "sign": "Pay and savings fall behind prices",
+   "why": "If pay does not keep up, families can buy less every month.",
+   "indicator": "",
+   "manual_status": "unknown",
+   "status_label": "Not tracked",
+   "reading_text": "Not tracked yet",
+   "evidence": "BSP said possible wage hikes are one reason inflation may stay high. I have not added wage data yet.",
+   "trigger": "Real wages falling for several months in a row.",
+   "source": "BSP, via Manila Bulletin",
+   "link": "https://mb.com.ph/2026/08/27/bsp-raises-interest-rate-to-5-to-tame-price-risks"
+  }
+ ],
+ "events": [
+  {
+   "id": "bsp-dec17",
+   "when": "Dec 17, 2026",
+   "what": "BSP Monetary Board meeting, the last of the year",
+   "why": "BSP says it may hike again. Watch whether the peso holds after the decision. In October it fell to a record low right after a big hike."
+  },
+  {
+   "id": "gir-nov",
+   "when": "Early December",
+   "what": "BSP reports November reserves and balance of payments",
+   "why": "Another fall adds to the drain on reserves. A rise would ease it."
+  },
+  {
+   "id": "cpi-dec",
+   "when": "Early January 2027",
+   "what": "PSA reports December inflation",
+   "why": "Shows whether November's drop to 7.4% was real or a one-off. Economists expect around 7% until February."
+  },
+  {
+   "id": "elnino",
+   "when": "Through 2027",
+   "what": "Super El Niño risk to rice, food and power supply",
+   "why": "BPI and BSP both name it as a way inflation could stay high."
+  },
+  {
+   "id": "oil",
+   "when": "Any day",
+   "what": "Oil and Middle East news, including the Strait of Hormuz and US and Iran talks",
+   "why": "Oil is the main reason prices and the peso moved this year. Brent fell about 20% in November on hopes of talks, which helps."
+  }
+ ],
+ "history": [
+  {
+   "id": "oil-2022",
+   "episode": "2022 to 2023 oil and food shock",
+   "years": "2022 to 2023",
+   "what_happened": "Inflation peaked at about 8.7% in January 2023 and the peso hit about 59 per dollar in late 2022. BSP raised rates and inflation was back in the 2 to 4% range by 2024.",
+   "early_signs": "Oil and food prices jumped after Russia invaded Ukraine, and a strong US dollar pushed the peso down.",
+   "compare": "The closest match to today: an oil shock, a weak peso and rate hikes. Inflation now is a little under that peak.",
+   "confidence": "Approximate, from memory"
+  },
+  {
+   "id": "asia-1997",
+   "episode": "1997 Asian financial crisis",
+   "years": "1997 to 1998",
+   "what_happened": "The peso was floated in July 1997 and fell from about 26 to about 40 per dollar within months. Growth stalled.",
+   "early_signs": "Large foreign debts, short-term borrowing, and a fixed exchange rate that could not be held as dollars left Asia.",
+   "compare": "Much bigger and faster than anything now. Today the peso already floats and reserves are large, about $97B.",
+   "confidence": "Approximate, from memory"
+  },
+  {
+   "id": "ph-1984",
+   "episode": "1983 to 1985 Philippine crisis",
+   "years": "1983 to 1985",
+   "what_happened": "Inflation reached 62.8% in September 1984, the highest on record. The peso lost much of its value and the economy shrank.",
+   "early_signs": "Foreign debt the country could not pay (a moratorium in October 1983), dollars running out, and a political shock after the August 1983 assassination of Ninoy Aquino.",
+   "compare": "Today's inflation is about a tenth of that and reserves are far higher. The early signs then were debt trouble and no dollars, which is why signs 5 and 7 matter.",
+   "confidence": "Inflation figure from Trading Economics. The rest is from memory."
+  },
+  {
+   "id": "hyper",
+   "episode": "Hyperinflation (Weimar 1923, Zimbabwe 2008, Venezuela 2010s)",
+   "years": "various",
+   "what_happened": "Prices rise 50% or more every month and money becomes nearly worthless within weeks.",
+   "early_signs": "The government pays its bills by printing money, rates are not raised, dollars disappear from banks, and a street rate far above the official rate appears.",
+   "compare": "None of these are seen in the Philippines today. This is why signs 8 and 9 matter most.",
+   "confidence": "General definition. 50% a month is the standard cutoff."
+  }
+ ],
+ "bands": [
+  {
+   "id": "calm",
+   "name": "Calm",
+   "min": 0,
+   "tone": "ok",
+   "meaning": "Prices and the peso are moving in a normal range."
+  },
+  {
+   "id": "watch",
+   "name": "Watch",
+   "min": 15,
+   "tone": "watch",
+   "meaning": "Under real pressure, but the safety systems still work. Prices and the peso have moved a lot, yet reserves and rate hikes are doing their job."
+  },
+  {
+   "id": "warning",
+   "name": "Warning",
+   "min": 40,
+   "tone": "alarm",
+   "meaning": "Several warning signs are on at the same time and the safety systems are being used up. Time to get prepared."
+  },
+  {
+   "id": "crisis",
+   "name": "Crisis",
+   "min": 65,
+   "tone": "alarm",
+   "meaning": "Most signs are in alarm. This looks like the 1984 or 1997 episodes, not 2022."
+  }
+ ],
+ "score_log": [
+  {
+   "date": "2026-12-06",
+   "score": 27,
+   "band": "Watch",
+   "note": "First check"
+  }
+ ]
+}

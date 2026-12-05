@@ -1,0 +1,24 @@
+body{width:370px}
+.pop{padding:14px 16px 12px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.brand{font-size:12px;color:var(--muted);margin:0}
+.head{display:flex;align-items:flex-end;gap:16px;margin:4px 0 0;padding-left:10px;border-left:5px solid var(--lv)}
+.score{font-family:var(--serif);font-size:44px;line-height:1;margin:0}
+.score small{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.band{font-family:var(--serif);font-size:28px;line-height:1;margin:0;color:var(--lv)}
+.meaning{margin:8px 0 10px;font-size:13px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.n{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--lv);border-radius:6px;padding:6px 8px;min-width:0}
+.n .l{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.n .v{font-family:var(--serif);font-size:20px;line-height:1.2}
+.n .u{font-size:11px;color:var(--muted)}
+h2{font-size:12px;font-weight:600;margin:12px 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.signs{list-style:none;margin:0;padding:0}
+.signs li{display:flex;gap:8px;align-items:baseline;font-size:13px;padding:4px 0;border-bottom:1px solid var(--line)}
+.signs li:last-child{border-bottom:0}
+.signs .st{margin-left:auto;font-size:11px;color:var(--lv);white-space:nowrap}
+.dot{transform:translateY(1px)}
+.status{font-size:11px;color:var(--muted);margin:10px 0 8px}
+.actions{display:flex;gap:8px}
+.actions .btn{flex:1}
+.err{font-size:11px;color:var(--alarm);margin:4px 0 0}

@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Peso Watch PH",
+  "short_name": "Peso Watch",
+  "version": "1.0.0",
+  "description": "Watches the warning signs of a big drop in the peso's value: inflation, the dollar rate, reserves and more, with a weekly stress score.",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Peso Watch PH",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "chrome_url_overrides": { "newtab": "dashboard.html" },
+  "permissions": ["storage", "alarms", "notifications"],
+  "host_permissions": ["https://raw.githubusercontent.com/*"],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'" },
+  "minimum_chrome_version": "116"
+}

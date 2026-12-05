@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peso Watch PH</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="lib/theme.css">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<main class="pw">
+
+<form class="search" action="https://www.bing.com/search" method="get" role="search">
+  <input name="q" type="search" placeholder="Search the web" aria-label="Search the web" autocomplete="off">
+  <button class="btn ghost" type="submit">Search</button>
+</form>
+
+<header id="top">
+  <p class="kicker">Philippines money value monitor</p>
+  <h1>Is the peso losing ground too fast?</h1>
+  <p class="take" id="take">Loading…</p>
+  <p class="note">This page watches the warning signs of a much bigger drop in the value of money, like the Philippines had in 1984 and 1997. It is a thermometer, not a crystal ball.</p>
+  <p class="status" id="status"></p>
+</header>
+
+<section id="verdict" class="card verdict">
+  <h2>Stress level</h2>
+  <div class="vrow">
+    <div><p class="label">Score</p><p class="score"><span id="v-score">…</span><span class="of"> out of 100</span></p></div>
+    <div><p class="label">Level</p><p class="band" id="v-band">…</p></div>
+  </div>
+  <div id="v-meter"></div>
+  <p class="meaning" id="v-meaning"></p>
+  <p class="muted" id="v-counts"></p>
+  <p class="muted" id="v-log"></p>
+</section>
+
+<section id="numbers">
+  <h2>The numbers behind it</h2>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<section id="signs">
+  <h2>The warning signs</h2>
+  <p class="note">Worst first. Each sign says what it means, what is seen now, and what would turn it red. "Not seen" and "Not tracked" signs come from news searches, not from a data feed.</p>
+  <div class="signs" id="sign-cards"></div>
+</section>
+
+<section id="charts">
+  <h2>How it has moved</h2>
+  <div class="grid2">
+    <figure class="fig"><figcaption><h3>Pesos per US dollar</h3><p class="note">Monthly average from the BSP. A higher line means a weaker peso. Dashed lines mark BSP rate hikes.</p></figcaption><div class="chart" id="c-peso"></div></figure>
+    <figure class="fig"><figcaption><h3>Yearly inflation</h3><p class="note">From the PSA. The shaded band is the BSP target of 2 to 4 percent. Some months of core inflation are missing.</p></figcaption><div class="chart" id="c-infl"></div></figure>
+    <figure class="fig"><figcaption><h3>Dollar reserves</h3><p class="note">Gross international reserves in US$ billion, from the BSP. The axis does not start at zero.</p></figcaption><div class="chart" id="c-gir"></div></figure>
+    <figure class="fig"><figcaption><h3>Brent oil price</h3><p class="note">US$ a barrel. Monthly averages from the US EIA, then recent daily closes from other sources, so they can differ a little.</p></figcaption><div class="chart" id="c-brent"></div></figure>
+    <figure class="fig"><figcaption><h3>Stress score over time</h3><p class="note">One point for each weekly check. The dashed lines are the level cutoffs.</p></figcaption><div class="chart" id="c-score"></div></figure>
+  </div>
+</section>
+
+<section id="next">
+  <h2>What to watch next</h2>
+  <div class="scroll"><table class="table"><thead><tr><th>When</th><th>What</th><th>Why it matters</th></tr></thead><tbody id="events"></tbody></table></div>
+</section>
+
+<section id="history">
+  <h2>Past episodes, for comparison</h2>
+  <p class="note">Only the 1984 inflation figure was checked against a source. The other details are from general knowledge and marked approximate.</p>
+  <div class="hist" id="hist"></div>
+</section>
+
+<section id="prepare">
+  <h2>How to get ready</h2>
+  <p class="note">General ideas, not financial advice. The advice shown follows the current stress level.</p>
+  <div class="card">
+    <div class="prep" data-band="calm" hidden>
+      <h3>Calm</h3>
+      <ul><li>Nothing urgent. Use the quiet time to build an emergency fund and learn skills that earn.</li></ul>
+    </div>
+    <div class="prep" data-band="watch" hidden>
+      <h3>Watch</h3>
+      <ul>
+        <li>Keep a cash cushion for a few months of basic costs, in an account you can reach any day.</li>
+        <li>Do not leave big savings where they earn almost nothing. Compare the rate with current inflation. Ask your bank about time deposits, government bonds or Pag-IBIG MP2.</li>
+        <li>Avoid new loans with rates that can go up.</li>
+        <li>Buy normal amounts. A few weeks of rice and basics you already eat is fine. Hoarding is not needed at this level.</li>
+        <li>Use the price log below, so you see your own inflation and not only the headline.</li>
+        <li>Keep building skills that can earn. Income that grows is the best protection.</li>
+      </ul>
+    </div>
+    <div class="prep" data-band="warning" hidden>
+      <h3>Warning</h3>
+      <ul>
+        <li>Everything in Watch, plus a bigger cushion, up to six months of basic costs.</li>
+        <li>Do not keep everything in one bank or one currency. Learn how dollar savings or dollar bonds work before you need them, and compare their costs and rules.</li>
+        <li>Cut spending that can wait. Pay off loans with rising rates first.</li>
+        <li>Check the news every week. Watch for bank limits on dollar withdrawals.</li>
+      </ul>
+    </div>
+    <div class="prep" data-band="crisis" hidden>
+      <h3>Crisis</h3>
+      <ul>
+        <li>Keep some cash you can reach, because banks and ATMs can get crowded or limited.</li>
+        <li>Buy essentials a few weeks at a time, not in panic amounts.</li>
+        <li>Be careful with scams. Crises bring fake investments and "guaranteed" returns.</li>
+        <li>Talk with family about a plan. Follow official BSP and government announcements.</li>
+      </ul>
+    </div>
+    <p class="note">This page cannot predict anything. Read the sources before you act, and talk to a licensed adviser for money decisions.</p>
+  </div>
+</section>
+
+<section id="mine">
+  <h2>My own price log</h2>
+  <p class="note">Write down what you really pay, for example your usual burger, 1 kg of rice or a jeepney fare. Over time it shows your own inflation. Entries stay in this browser only. Use Export now and then to keep a copy.</p>
+  <form id="pf" class="form" autocomplete="off">
+    <label>Item<input name="item" list="pf-items" required maxlength="60" placeholder="Burger, rice 1 kg, fare"></label>
+    <datalist id="pf-items"><option value="Burger"></option><option value="Rice, 1 kg"></option><option value="Jeepney fare"></option><option value="Bottled water, 500 ml"></option><option value="Egg, 1 piece"></option></datalist>
+    <label>Price in pesos<input name="price" type="number" min="0" step="0.01" required inputmode="decimal"></label>
+    <label>Date<input name="date" type="date" required></label>
+    <button type="submit" class="btn">Save</button>
+  </form>
+  <p class="msg" id="pf-msg" aria-live="polite"></p>
+  <h3>Change since your first entry</h3>
+  <div class="scroll"><table class="table"><thead><tr><th>Item</th><th>Entries</th><th>First price (₱)</th><th>Latest price (₱)</th><th>Change</th><th>Yearly pace</th></tr></thead><tbody id="pc"></tbody></table></div>
+  <div class="chart small" id="c-mine" hidden></div>
+  <h3>All entries</h3>
+  <div class="scroll"><table class="table"><thead><tr><th>Date</th><th>Item</th><th>Price (₱)</th><th><span class="sr">Delete</span></th></tr></thead><tbody id="pe"></tbody></table></div>
+  <div class="row">
+    <button class="btn ghost" type="button" id="exp">Export CSV</button>
+    <label class="btn ghost filebtn">Import CSV<input type="file" id="imp" accept=".csv,text/csv"></label>
+  </div>
+</section>
+
+<section id="method">
+  <h2>How the score works</h2>
+  <details>
+    <summary>Method, thresholds and limits</summary>
+    <p>Each sign that can be measured gets 0 points (calm), 1 point (watch) or 2 points (alarm). The score is the points as a share of the most points possible, from 0 to 100. Every sign counts the same. Signs marked "Not tracked" are left out. Levels: Calm from 0, Watch from 15, Warning from 40, Crisis from 65.</p>
+    <p>The lines that turn a sign amber or red are rules of thumb, not official limits.</p>
+    <div class="scroll"><table class="table"><thead><tr><th>Sign</th><th>Now</th><th>Watch at</th><th>Alarm at</th><th>Worse when</th></tr></thead><tbody id="thr"></tbody></table></div>
+    <p>Limits: the data comes from PSA and BSP releases as reported in the news, Trading Economics and the EIA, so it can lag or differ a little between sources. Some signs are checked by searching the news, not by a data feed. The score is a simple count. It cannot predict a crash, and a calm score can still turn fast.</p>
+  </details>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="srcs" id="srcs"></ul>
+  <div class="row"><button class="btn ghost" type="button" id="dl">Download all data (JSON)</button></div>
+</section>
+
+<section id="settings">
+  <h2>Settings</h2>
+  <form id="sf" class="form">
+    <label class="check"><input type="checkbox" name="notify"> Notify me when the level changes</label>
+    <label class="wide">Data feed address<input name="feedUrl" type="url" required></label>
+    <button type="submit" class="btn">Save</button>
+    <button type="button" class="btn ghost" id="reset">Use default</button>
+    <button type="button" class="btn ghost" id="refresh">Check for new numbers</button>
+  </form>
+  <p class="msg" id="sf-msg" aria-live="polite"></p>
+</section>
+
+<footer class="foot">
+  <p>Peso Watch PH. Numbers are refreshed every Monday by a weekly check, and this extension looks for them every 6 hours. Charts use d3 (ISC license).</p>
+</footer>
+
+</main>
+<script src="lib/d3.min.js"></script>
+<script src="lib/config.js"></script>
+<script src="lib/score.js"></script>
+<script src="lib/common.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
